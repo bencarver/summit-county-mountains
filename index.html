@@ -1,0 +1,1384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Mountains of Summit County, Colorado</title>
+  <style>
+    :root {
+      --sky:      #0f2240;
+      --sky-mid:  #1e3f6e;
+      --sky-light:#3a6fa8;
+      --snow:     #f0f4f8;
+      --pine:     #2a4d35;
+      --gold:     #c9973a;
+      --slate:    #3e4e60;
+      --card-bg:  #1a2e46;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      background: var(--snow);
+      color: #1a1a2e;
+      line-height: 1.7;
+    }
+
+    /* ── HERO ─────────────────────────────────────────────── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      background: linear-gradient(175deg,
+        #0a1628 0%,
+        #0f2240 30%,
+        #1e3f6e 60%,
+        #3a6fa8 82%,
+        #89b4d4 94%,
+        #c5dced 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+      padding: 2rem;
+    }
+
+    .mountains-svg {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 55%;
+    }
+
+    .stars {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 60%;
+      background-image:
+        radial-gradient(1px 1px at 10% 15%, rgba(255,255,255,.9) 0%, transparent 100%),
+        radial-gradient(1px 1px at 25% 8%, rgba(255,255,255,.7) 0%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 40% 20%, rgba(255,255,255,.8) 0%, transparent 100%),
+        radial-gradient(1px 1px at 55% 5%, rgba(255,255,255,.6) 0%, transparent 100%),
+        radial-gradient(1px 1px at 70% 18%, rgba(255,255,255,.9) 0%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 85% 10%, rgba(255,255,255,.8) 0%, transparent 100%),
+        radial-gradient(1px 1px at 92% 25%, rgba(255,255,255,.5) 0%, transparent 100%),
+        radial-gradient(1px 1px at 5% 35%, rgba(255,255,255,.6) 0%, transparent 100%),
+        radial-gradient(1px 1px at 18% 42%, rgba(255,255,255,.4) 0%, transparent 100%),
+        radial-gradient(1px 1px at 33% 30%, rgba(255,255,255,.7) 0%, transparent 100%),
+        radial-gradient(1px 1px at 62% 38%, rgba(255,255,255,.5) 0%, transparent 100%),
+        radial-gradient(1px 1px at 78% 28%, rgba(255,255,255,.6) 0%, transparent 100%);
+    }
+
+    .hero-text {
+      position: relative;
+      z-index: 10;
+      margin-bottom: 28vh;
+    }
+
+    .hero-eyebrow {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: .85rem;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      color: #89b4d4;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 6vw, 4.5rem);
+      color: #ffffff;
+      font-weight: normal;
+      line-height: 1.15;
+      text-shadow: 0 2px 20px rgba(0,0,0,.5);
+      margin-bottom: 1.2rem;
+    }
+
+    .hero h1 em { color: #c5dced; font-style: normal; }
+
+    .hero-sub {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 1.1rem;
+      color: #b8d0e8;
+      max-width: 580px;
+      margin: 0 auto;
+    }
+
+    .hero-stats {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      gap: 3rem;
+      margin-bottom: 2rem;
+    }
+
+    .stat { text-align: center; color: white; }
+
+    .stat-num {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #c5dced;
+      display: block;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    .stat-label {
+      font-size: .75rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: #89b4d4;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .5rem;
+      color: #89b4d4;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: .75rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      animation: bounce 2s infinite;
+    }
+
+    .scroll-hint svg { width: 24px; height: 24px; }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50%       { transform: translateX(-50%) translateY(6px); }
+    }
+
+    /* ── LAYOUT ───────────────────────────────────────────── */
+    .section { padding: 5rem 1.5rem; }
+
+    .section-inner { max-width: 1200px; margin: 0 auto; }
+
+    .section-label {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: .78rem;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: .75rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      font-weight: normal;
+      color: var(--sky);
+      margin-bottom: .75rem;
+      line-height: 1.2;
+    }
+
+    .section-intro {
+      font-size: 1.05rem;
+      color: var(--slate);
+      max-width: 680px;
+      margin-bottom: 3rem;
+    }
+
+    /* ── INTRO BAND ───────────────────────────────────────── */
+    .intro-band {
+      background: var(--sky);
+      color: white;
+      padding: 4rem 1.5rem;
+    }
+
+    .intro-band .section-title { color: #c5dced; }
+    .intro-band .section-label { color: var(--gold); }
+
+    .intro-band p {
+      color: #b8d0e8;
+      font-size: 1.08rem;
+      max-width: 760px;
+      line-height: 1.8;
+    }
+
+    .fun-fact-banner {
+      margin-top: 2rem;
+      max-width: 760px;
+      background: rgba(201,151,58,.15);
+      border-left: 4px solid var(--gold);
+      border-radius: 0 8px 8px 0;
+      padding: 1rem 1.25rem;
+      color: #c5dced;
+      font-size: .97rem;
+      line-height: 1.65;
+    }
+
+    .fun-fact-banner strong {
+      color: var(--gold);
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: .72rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: .3rem;
+    }
+
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-top: 2.5rem;
+      max-width: 760px;
+    }
+
+    .intro-fact {
+      border-left: 3px solid var(--gold);
+      padding-left: 1rem;
+    }
+
+    .intro-fact strong {
+      display: block;
+      color: white;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: .85rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      margin-bottom: .25rem;
+    }
+
+    .intro-fact span { color: #89b4d4; font-size: .95rem; }
+
+    /* ── RANGE CARDS ─────────────────────────────────────── */
+    .ranges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .range-card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0,0,0,.09);
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .range-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 36px rgba(0,0,0,.14);
+    }
+
+    .range-img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .range-body { padding: 1.5rem; }
+
+    .range-badge {
+      display: inline-block;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: .7rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      background: var(--gold);
+      color: white;
+      border-radius: 4px;
+      padding: .2rem .55rem;
+      margin-bottom: .75rem;
+    }
+
+    .range-card h3 {
+      font-size: 1.35rem;
+      color: var(--sky);
+      margin-bottom: .5rem;
+      font-weight: normal;
+    }
+
+    .range-card p {
+      font-size: .93rem;
+      color: var(--slate);
+      line-height: 1.65;
+      margin-bottom: .75rem;
+    }
+
+    .fun-fact {
+      background: #fdf8ef;
+      border-left: 3px solid var(--gold);
+      border-radius: 0 6px 6px 0;
+      padding: .65rem .9rem;
+      font-size: .83rem;
+      color: #5a4010;
+      line-height: 1.55;
+      margin-top: .75rem;
+    }
+
+    .fun-fact::before {
+      content: '★ Fun Fact: ';
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-weight: 700;
+      font-size: .72rem;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .range-meta {
+      margin-top: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+    }
+
+    .tag {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: .72rem;
+      letter-spacing: .06em;
+      color: var(--slate);
+      background: #edf2f7;
+      border-radius: 4px;
+      padding: .2rem .55rem;
+    }
+
+    /* ── PEAKS GRID ──────────────────────────────────────── */
+    .peaks-section { background: #f7f9fc; }
+
+    .featured-peak {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      align-items: stretch;
+      background: var(--sky);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 3rem;
+      box-shadow: 0 8px 32px rgba(0,0,0,.15);
+    }
+
+    .featured-peak-img {
+      width: 100%;
+      height: 100%;
+      min-height: 420px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .featured-peak-body {
+      padding: 2.5rem;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .peak-elevation {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 3rem;
+      font-weight: 700;
+      color: #c5dced;
+      line-height: 1;
+      display: block;
+      margin-bottom: .25rem;
+    }
+
+    .peak-elevation-label {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: .75rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: #89b4d4;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .featured-peak-body h3 {
+      font-size: 2rem;
+      font-weight: normal;
+      margin-bottom: 1rem;
+      color: white;
+    }
+
+    .featured-peak-body p {
+      font-size: 1rem;
+      color: #b8d0e8;
+      line-height: 1.75;
+      margin-bottom: .85rem;
+    }
+
+    .peak-pill {
+      display: inline-block;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: .72rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      background: var(--gold);
+      color: white;
+      border-radius: 20px;
+      padding: .3rem .85rem;
+      margin-bottom: 1rem;
+    }
+
+    .fun-fact-dark {
+      background: rgba(201,151,58,.12);
+      border-left: 3px solid var(--gold);
+      border-radius: 0 6px 6px 0;
+      padding: .65rem .9rem;
+      font-size: .87rem;
+      color: #c5dced;
+      line-height: 1.55;
+      margin-top: .5rem;
+    }
+
+    .fun-fact-dark::before {
+      content: '★ Fun Fact: ';
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-weight: 700;
+      font-size: .72rem;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .peaks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .peak-card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 3px 18px rgba(0,0,0,.08);
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .peak-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 32px rgba(0,0,0,.13);
+    }
+
+    .peak-img-wrap {
+      position: relative;
+      height: 200px;
+      overflow: hidden;
+    }
+
+    .peak-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform .4s;
+    }
+
+    .peak-card:hover .peak-img { transform: scale(1.05); }
+
+    .peak-img-overlay {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: .75rem 1rem;
+      background: linear-gradient(transparent, rgba(10,22,40,.85));
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+    }
+
+    .peak-elev-badge {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: white;
+    }
+
+    .peak-rank-badge {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: .68rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      background: var(--gold);
+      color: white;
+      border-radius: 4px;
+      padding: .2rem .5rem;
+    }
+
+    .peak-card-body { padding: 1.25rem 1.25rem 1.5rem; }
+
+    .peak-card h3 {
+      font-size: 1.2rem;
+      color: var(--sky);
+      font-weight: normal;
+      margin-bottom: .3rem;
+    }
+
+    .peak-range-tag {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: .72rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: .65rem;
+      display: block;
+    }
+
+    .peak-card p {
+      font-size: .9rem;
+      color: var(--slate);
+      line-height: 1.65;
+      margin-bottom: .65rem;
+    }
+
+    .peak-facts {
+      display: flex;
+      gap: .5rem;
+      flex-wrap: wrap;
+      margin-top: .75rem;
+    }
+
+    .peak-fact-tag {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: .68rem;
+      letter-spacing: .05em;
+      color: #4a5568;
+      background: #edf2f7;
+      border-radius: 4px;
+      padding: .18rem .48rem;
+    }
+
+    /* ── SKI SECTION ─────────────────────────────────────── */
+    .ski-section { background: var(--pine); color: white; }
+
+    .ski-section .section-title { color: #c5dced; }
+    .ski-section .section-label { color: var(--gold); }
+    .ski-section .section-intro { color: #8ab8a0; }
+
+    .ski-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .ski-card {
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: background .2s, transform .2s;
+    }
+
+    .ski-card:hover {
+      background: rgba(255,255,255,.12);
+      transform: translateY(-3px);
+    }
+
+    .ski-img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .ski-body { padding: 1.4rem; }
+
+    .ski-card h3 {
+      font-size: 1.25rem;
+      color: white;
+      font-weight: normal;
+      margin-bottom: .3rem;
+    }
+
+    .ski-elev {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: .78rem;
+      color: var(--gold);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      margin-bottom: .75rem;
+      display: block;
+    }
+
+    .ski-card p {
+      font-size: .9rem;
+      color: #8ab8a0;
+      line-height: 1.65;
+      margin-bottom: .65rem;
+    }
+
+    .ski-card .fun-fact-dark { font-size: .83rem; }
+
+    .ski-stats {
+      display: flex;
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+
+    .ski-stat span { display: block; font-family: 'Helvetica Neue', Arial, sans-serif; }
+
+    .ski-stat .s-num { font-size: 1.3rem; font-weight: 700; color: #c5dced; }
+
+    .ski-stat .s-label {
+      font-size: .68rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: #8ab8a0;
+    }
+
+    /* ── GEOLOGY BAND ─────────────────────────────────────── */
+    .geo-band { background: var(--card-bg); color: white; padding: 4rem 1.5rem; }
+
+    .geo-band .section-title { color: #c5dced; }
+    .geo-band .section-label { color: var(--gold); }
+
+    .geo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .geo-item { border-top: 2px solid var(--gold); padding-top: 1.25rem; }
+
+    .geo-item h4 {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: .85rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: #89b4d4;
+      margin-bottom: .5rem;
+    }
+
+    .geo-item p { font-size: .93rem; color: #8ab8a0; line-height: 1.65; }
+
+    /* ── FOOTER ──────────────────────────────────────────── */
+    footer {
+      background: #080f1a;
+      color: #4a5a70;
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: .82rem;
+      line-height: 1.7;
+    }
+
+    footer a { color: #89b4d4; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    /* ── RESPONSIVE ──────────────────────────────────────── */
+    @media (max-width: 720px) {
+      .featured-peak { grid-template-columns: 1fr; }
+      .featured-peak-img { min-height: 260px; height: 260px; }
+      .featured-peak-body { padding: 1.75rem; }
+      .intro-grid { grid-template-columns: 1fr; }
+      .hero-stats { gap: 1.5rem; }
+    }
+
+    /* Image fallback backgrounds */
+    .bg-tenmile   { background: linear-gradient(155deg,#0d2848 0%,#1e5080 60%,#4a90c0 100%); }
+    .bg-gore      { background: linear-gradient(155deg,#0d2030 0%,#1a3d55 60%,#2a6070 100%); }
+    .bg-mosquito  { background: linear-gradient(155deg,#1a0d30 0%,#3a2060 60%,#6a4090 100%); }
+    .bg-williams  { background: linear-gradient(155deg,#0d1f0d 0%,#1a4020 60%,#2a6030 100%); }
+    .bg-quandary  { background: linear-gradient(155deg,#08152a 0%,#1235608 60%,#2a5a90 100%); }
+    .bg-tenmile-pk{ background: linear-gradient(155deg,#0d1e38 0%,#1a3a60 60%,#3a6090 100%); }
+    .bg-gore-pk   { background: linear-gradient(155deg,#0d1a28 0%,#1a3248 60%,#2a5068 100%); }
+    .bg-breck     { background: linear-gradient(155deg,#0a1f12 0%,#1a4028 60%,#2a6040 100%); }
+    .bg-abasin    { background: linear-gradient(155deg,#0a1520 0%,#1a3040 60%,#2a5060 100%); }
+  </style>
+</head>
+<body>
+
+<!-- ══════════ HERO ══════════ -->
+<header class="hero">
+  <div class="stars"></div>
+
+  <svg class="mountains-svg" viewBox="0 0 1440 400" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <polygon points="0,400 0,280 80,200 160,250 240,160 320,210 400,130 480,190 560,110 640,170 720,90 800,160 880,120 960,175 1040,100 1120,155 1200,115 1280,165 1360,130 1440,180 1440,400"
+      fill="#1a3a6a" opacity=".6"/>
+    <polygon points="0,400 0,320 60,270 130,310 200,240 280,290 360,210 440,260 520,195 600,250 680,175 760,230 840,200 920,255 1000,185 1080,240 1160,200 1240,255 1320,215 1440,265 1440,400"
+      fill="#12283d" opacity=".85"/>
+    <polygon points="0,400 0,360 50,340 100,360 160,295 220,355 300,270 360,320 420,285 480,310 540,265 600,300 660,255 720,290 800,260 870,310 940,270 1020,310 1100,280 1180,320 1260,285 1360,330 1440,295 1440,400"
+      fill="#0a1a2e"/>
+    <polyline points="155,298 162,290 169,298" fill="white" opacity=".7"/>
+    <polyline points="298,272 307,260 316,270" fill="white" opacity=".65"/>
+    <polyline points="537,267 546,255 555,265" fill="white" opacity=".7"/>
+    <polyline points="657,257 665,243 673,256" fill="white" opacity=".75"/>
+    <polyline points="797,262 806,249 815,261" fill="white" opacity=".6"/>
+    <polyline points="937,273 946,260 955,271" fill="white" opacity=".65"/>
+    <polyline points="1098,282 1107,268 1116,280" fill="white" opacity=".7"/>
+    <rect x="0" y="370" width="1440" height="30" fill="#0d2010" opacity=".5"/>
+  </svg>
+
+  <div class="hero-text">
+    <p class="hero-eyebrow">Central Colorado · Continental Divide Country</p>
+    <h1>The Mountains of<br><em>Summit County, Colorado</em></h1>
+    <p class="hero-sub">One county. Four mountain ranges. A fourteener out your back door. Welcome to the highest place most people will ever call home for a week.</p>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat">
+      <span class="stat-num">14,265</span>
+      <span class="stat-label">Highest Peak (ft)</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">4</span>
+      <span class="stat-label">Major Ranges</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">9,000+</span>
+      <span class="stat-label">Base Elevation (ft)</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">4</span>
+      <span class="stat-label">Ski Resorts</span>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path d="M12 5v14M5 12l7 7 7-7"/>
+    </svg>
+    Explore
+  </div>
+</header>
+
+<!-- ══════════ INTRO ══════════ -->
+<section class="intro-band">
+  <div class="section-inner">
+    <p class="section-label">Overview</p>
+    <h2 class="section-title">Colorado's High-Country Heart</h2>
+    <p>
+      Even Denver feels low from here. Summit County sits astride the Continental Divide at a mean elevation above 9,000 feet —
+      making it one of the highest-elevation counties in the entire United States. The moment you crest Vail Pass or climb
+      over Hoosier Pass, you're surrounded: peaks in every direction, ski resorts carved into ridgelines, and the kind of
+      big-sky scenery that makes first-time visitors stop their cars and stare.
+    </p>
+    <p style="margin-top:1rem;">
+      Four distinct mountain ranges — the Tenmile, Gore, Mosquito, and Williams Fork — hem the county on every side,
+      with the Blue River valley threading through the middle and spilling into Dillon Reservoir below.
+      Whether you're here to ski a fourteener's shadow, hike above treeline, or just take in jaw-dropping views from
+      I-70, Summit County delivers.
+    </p>
+    <div class="fun-fact-banner">
+      <strong>Did you know?</strong>
+      The Ute people called this region home for centuries before Euro-American settlement, hunting elk and deer across
+      the high passes each summer. The name "Summit County" was chosen simply because it contains the highest point
+      on the Transcontinental Railroad route — Boreas Pass (11,481 ft).
+    </div>
+    <div class="intro-grid">
+      <div class="intro-fact">
+        <strong>County Seat</strong>
+        <span>Breckenridge (9,600 ft)</span>
+      </div>
+      <div class="intro-fact">
+        <strong>Highest Point</strong>
+        <span>Quandary Peak — 14,265 ft</span>
+      </div>
+      <div class="intro-fact">
+        <strong>Major Watershed</strong>
+        <span>Blue River → Colorado River</span>
+      </div>
+      <div class="intro-fact">
+        <strong>Wilderness Areas</strong>
+        <span>Eagles Nest, Ptarmigan Peak</span>
+      </div>
+      <div class="intro-fact">
+        <strong>Peak Climbing Season</strong>
+        <span>Mid-June through September</span>
+      </div>
+      <div class="intro-fact">
+        <strong>Ski Season</strong>
+        <span>November through April (A-Basin: June+)</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ RANGES ══════════ -->
+<section class="section">
+  <div class="section-inner">
+    <p class="section-label">Mountain Ranges</p>
+    <h2 class="section-title">Four Ranges, One County</h2>
+    <p class="section-intro">
+      Look in any direction from the middle of Summit County and you'll see a different range. Each has its own personality — from ski-resort-friendly to genuinely wild.
+    </p>
+
+    <div class="ranges-grid">
+
+      <article class="range-card">
+        <img class="range-img bg-tenmile"
+          src="https://commons.wikimedia.org/wiki/Special:FilePath/Tenmile.JPG?width=900"
+          alt="Tenmile Range and Dillon Reservoir from near Frisco"
+          onerror="this.src='';this.className='range-img bg-tenmile'">
+        <div class="range-body">
+          <span class="range-badge">Tenmile Range</span>
+          <h3>The Tenmile Range</h3>
+          <p>This is the range you're looking at from Main Street Breckenridge — the big wall of peaks directly to the south and west. Breckenridge Ski Resort and Copper Mountain are both built into its slopes. The ridgeline follows the Continental Divide, and on a clear day you can see 14er after 14er stretching south to the horizon.</p>
+          <p>For visitors, the Tenmile Range offers everything: beginner-friendly hikes, challenging 13er scrambles, lift-accessed skiing, and Summit County's only fourteener, Quandary Peak.</p>
+          <div class="fun-fact">The range got its name because early prospectors measured it as being ten miles from their base camp near present-day Frisco. The ski resort's peaks are simply numbered 6 through 10 — exactly the kind of pragmatic naming that feels very Colorado.</div>
+          <div class="range-meta">
+            <span class="tag">Continental Divide</span>
+            <span class="tag">14,265 ft high point</span>
+            <span class="tag">Breckenridge / Copper Mountain</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="range-card">
+        <img class="range-img bg-gore"
+          src="https://commons.wikimedia.org/wiki/Special:FilePath/Dillon_reservoir.JPG?width=900"
+          alt="Dillon Reservoir with Gore Range backdrop"
+          onerror="this.src='';this.className='range-img bg-gore'">
+        <div class="range-body">
+          <span class="range-badge">Gore Range</span>
+          <h3>The Gore Range</h3>
+          <p>The dramatic, jagged skyline you see across Dillon Reservoir from Silverthorne — those sharp quartzite towers are the Gore Range, and almost none of them have maintained trails. This is one of the most rugged and least-visited mountain ranges in Colorado, protected almost entirely within the Eagles Nest Wilderness.</p>
+          <p>Visitors can enjoy spectacular views of the Gore Range from the shores of Dillon Reservoir or from the Silverthorne pedestrian bridge. Getting into the range itself is for experienced hikers only.</p>
+          <div class="fun-fact">The range is named after Sir St. George Gore, an Irish aristocrat who led a notorious hunting expedition through here in 1854–57, reportedly killing over 2,000 bison, 1,600 deer and elk, and hundreds of bears. His extravagance so angered Native American tribes that it helped spark years of conflict.</div>
+          <div class="range-meta">
+            <span class="tag">Eagles Nest Wilderness</span>
+            <span class="tag">13,534 ft high point</span>
+            <span class="tag">Largely trailless</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="range-card">
+        <img class="range-img bg-mosquito"
+          src="https://commons.wikimedia.org/wiki/Special:FilePath/Hoosier_Pass_Colorado.jpg?width=900"
+          alt="Hoosier Pass and Mosquito Range"
+          onerror="this.src='';this.className='range-img bg-mosquito'">
+        <div class="range-body">
+          <span class="range-badge">Mosquito Range</span>
+          <h3>The Mosquito Range</h3>
+          <p>You'll cross the Mosquito Range if you drive US-9 south from Breckenridge over Hoosier Pass — at 11,541 feet, it's the highest point on a US highway in Colorado. The rolling tundra ridges above the pass are a favorite for wildflower hikes in July and August, when the meadows bloom with columbine and Indian paintbrush.</p>
+          <p>Less dramatic than the Tenmile or Gore, the Mosquito Range rewards hikers who want long, above-treeline walks with surprisingly big views and almost no crowds.</p>
+          <div class="fun-fact">Yes, it's really named after mosquitoes — early settlers found the boggy mountain meadows absolutely plagued with them. The good news: above 12,000 feet the wind keeps the bugs away. The bad news: below that, bring repellent.</div>
+          <div class="range-meta">
+            <span class="tag">Hoosier Pass (11,541 ft)</span>
+            <span class="tag">Eastern boundary</span>
+            <span class="tag">Wildflower meadows</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="range-card">
+        <img class="range-img bg-williams"
+          src="https://commons.wikimedia.org/wiki/Special:FilePath/Williams_Fork_Mountains_Colorado.jpg?width=900"
+          alt="Williams Fork Mountains"
+          onerror="this.src='';this.className='range-img bg-williams'">
+        <div class="range-body">
+          <span class="range-badge">Williams Fork Mtns</span>
+          <h3>Williams Fork Mountains</h3>
+          <p>The quiet corner of Summit County. The Williams Fork Mountains anchor the county's northwest end, separating the Blue River valley from Grand County. Dense spruce-fir forest, abundant moose and elk, and almost zero foot traffic make this the place to go when you want to genuinely get away from the Summit County crowds.</p>
+          <p>No famous peaks, no ski resorts — just old-growth forest, mountain streams, and the kind of solitude that's getting hard to find in the Colorado high country.</p>
+          <div class="fun-fact">Named for Bill Williams, one of the most colorful mountain men of the early 1800s — a trapper, guide, and eccentric loner who lived among the Osage tribe for years. He was eventually killed in a snowstorm near Taos in 1849 at age 62.</div>
+          <div class="range-meta">
+            <span class="tag">Northwest Summit County</span>
+            <span class="tag">Moose habitat</span>
+            <span class="tag">Low visitation</span>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ PEAKS ══════════ -->
+<section class="section peaks-section">
+  <div class="section-inner">
+    <p class="section-label">Notable Peaks</p>
+    <h2 class="section-title">The High Country's Finest Summits</h2>
+    <p class="section-intro">
+      Thirteen peaks, one legendary fourteener, and enough stories to fill a campfire night. Here's what defines Summit County's skyline.
+    </p>
+
+    <!-- Featured: Quandary Peak -->
+    <div class="featured-peak">
+      <img class="featured-peak-img bg-quandary"
+        src="https://commons.wikimedia.org/wiki/Special:FilePath/QuandaryPeak.JPG?width=1200"
+        alt="Quandary Peak, Summit County's only fourteener"
+        onerror="this.src='';this.className='featured-peak-img bg-quandary'">
+      <div class="featured-peak-body">
+        <span class="peak-pill">Summit County's Only 14er</span>
+        <span class="peak-elevation">14,265 ft</span>
+        <span class="peak-elevation-label">above sea level · Colorado's 13th highest peak</span>
+        <h3>Quandary Peak</h3>
+        <p>
+          If you do one big hike in Summit County, make it Quandary. It's the county's only fourteener — one of Colorado's 58 peaks above 14,000 feet — and it's one of the most accessible. The East Ridge route is a non-technical trail that fit, acclimatized hikers can complete in 4–6 hours round-trip. The summit views on a clear day stretch across dozens of other fourteeners.
+        </p>
+        <p>
+          Start early — lightning above treeline is no joke. Aim to be off the summit by noon. The trailhead is about 8 miles south of Breckenridge on CO-9.
+        </p>
+        <div class="fun-fact-dark">The name "Quandary" comes from confused miners in the 1860s who discovered a mineral here they couldn't identify — leaving them in a quandary about what they'd found. Over 100,000 people summit it every year, making it one of the most-climbed mountains in North America.</div>
+        <div class="range-meta" style="margin-top:1rem;">
+          <span class="tag" style="background:rgba(255,255,255,.12);color:#89b4d4">Tenmile Range</span>
+          <span class="tag" style="background:rgba(255,255,255,.12);color:#89b4d4">East Ridge — Class 2</span>
+          <span class="tag" style="background:rgba(255,255,255,.12);color:#89b4d4">~6.75 mi round trip</span>
+          <span class="tag" style="background:rgba(255,255,255,.12);color:#89b4d4">~3,450 ft gain</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Peak grid -->
+    <div class="peaks-grid">
+
+      <article class="peak-card">
+        <div class="peak-img-wrap">
+          <img class="peak-img bg-tenmile-pk"
+            src="https://commons.wikimedia.org/wiki/Special:FilePath/Fletcher_Mountain_Colorado.jpg?width=800"
+            alt="Fletcher Mountain"
+            onerror="this.src='';this.className='peak-img bg-tenmile-pk'">
+          <div class="peak-img-overlay">
+            <span class="peak-elev-badge">13,951 ft</span>
+            <span class="peak-rank-badge">Tenmile Range</span>
+          </div>
+        </div>
+        <div class="peak-card-body">
+          <h3>Fletcher Mountain</h3>
+          <span class="peak-range-tag">Tenmile Range · Continental Divide</span>
+          <p>At 13,951 feet, Fletcher Mountain missed being a fourteener by just 49 feet — though most hikers who've scrambled its rocky ridge would say it earned the title. It's one of the better "13er" objectives near Breckenridge, often combined with neighboring Pacific Peak on an ambitious ridge day.</p>
+          <div class="fun-fact">Standing on Fletcher's summit, you're literally standing on the Continental Divide — one raindrop to your left heads to the Pacific, one to your right heads to the Gulf of Mexico.</div>
+          <div class="peak-facts">
+            <span class="peak-fact-tag">Class 2</span>
+            <span class="peak-fact-tag">Continental Divide</span>
+            <span class="peak-fact-tag">~7 mi RT</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="peak-card">
+        <div class="peak-img-wrap">
+          <img class="peak-img bg-tenmile-pk"
+            src="https://commons.wikimedia.org/wiki/Special:FilePath/Pacific_Peak_Colorado.jpg?width=800"
+            alt="Pacific Peak, Tenmile Range"
+            onerror="this.src='';this.className='peak-img bg-tenmile-pk'">
+          <div class="peak-img-overlay">
+            <span class="peak-elev-badge">13,950 ft</span>
+            <span class="peak-rank-badge">Tenmile Range</span>
+          </div>
+        </div>
+        <div class="peak-card-body">
+          <h3>Pacific Peak</h3>
+          <span class="peak-range-tag">Tenmile Range · McCullough Gulch</span>
+          <p>Pacific Peak's rugged north face towers over beautiful McCullough Gulch, one of Summit County's most scenic trail corridors. The gulch itself — with waterfalls and alpine lakes — is worth the visit even if you don't summit. Serious hikers pair Pacific with Crystal and Drift peaks in a long, rewarding ridge traverse.</p>
+          <div class="fun-fact">Water draining off Pacific Peak's west slopes eventually reaches the Pacific Ocean via the Colorado River — giving the mountain its name. Its neighbor, Atlantic Peak, drains the other direction to the Gulf of Mexico.</div>
+          <div class="peak-facts">
+            <span class="peak-fact-tag">Class 2–3</span>
+            <span class="peak-fact-tag">McCullough Gulch</span>
+            <span class="peak-fact-tag">Alpine lakes en route</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="peak-card">
+        <div class="peak-img-wrap">
+          <img class="peak-img bg-tenmile-pk"
+            src="https://commons.wikimedia.org/wiki/Special:FilePath/Drift_Peak_Colorado.jpg?width=800"
+            alt="Drift Peak, Tenmile Range"
+            onerror="this.src='';this.className='peak-img bg-tenmile-pk'">
+          <div class="peak-img-overlay">
+            <span class="peak-elev-badge">13,900 ft</span>
+            <span class="peak-rank-badge">Tenmile Range</span>
+          </div>
+        </div>
+        <div class="peak-card-body">
+          <h3>Drift Peak</h3>
+          <span class="peak-range-tag">Tenmile Range</span>
+          <p>Drift Peak is the "bonus summit" of the Tenmile high ridge — most people bag it while en route to or from Pacific and Crystal peaks. The mountain earns its name honestly: its north-facing bowl traps enormous snowdrifts that persist well into summer, making for spectacular snowfield crossings in June and July.</p>
+          <div class="fun-fact">Drone photographers and Instagram hikers have rediscovered Drift Peak in recent years — the aerial view of the triple-summit ridge (Drift, Pacific, Crystal) above McCullough Gulch is one of Summit County's most stunning drone shots.</div>
+          <div class="peak-facts">
+            <span class="peak-fact-tag">Class 2</span>
+            <span class="peak-fact-tag">Often combined with Pacific</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="peak-card">
+        <div class="peak-img-wrap">
+          <img class="peak-img bg-tenmile-pk"
+            src="https://commons.wikimedia.org/wiki/Special:FilePath/Crystal_Peak_Colorado.jpg?width=800"
+            alt="Crystal Peak, Summit County"
+            onerror="this.src='';this.className='peak-img bg-tenmile-pk'">
+          <div class="peak-img-overlay">
+            <span class="peak-elev-badge">13,852 ft</span>
+            <span class="peak-rank-badge">Tenmile Range</span>
+          </div>
+        </div>
+        <div class="peak-card-body">
+          <h3>Crystal Peak</h3>
+          <span class="peak-range-tag">Tenmile Range · Blue Lakes</span>
+          <p>Crystal Peak's near-perfect pyramid shape makes it one of the most photogenic mountains in Summit County — it looks like a child's drawing of what a mountain should look like. The Blue Lakes trailhead approach winds past a chain of alpine lakes that are destination-worthy in their own right, even if you skip the summit.</p>
+          <div class="fun-fact">The alpine tundra around Crystal Peak and Blue Lakes is carpeted with some of the finest wildflower displays in Colorado during late July — sky-pilot, alpine sunflowers, and Colorado's state flower, the blue columbine.</div>
+          <div class="peak-facts">
+            <span class="peak-fact-tag">Class 2</span>
+            <span class="peak-fact-tag">Blue Lakes trailhead</span>
+            <span class="peak-fact-tag">Great wildflowers</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="peak-card">
+        <div class="peak-img-wrap">
+          <img class="peak-img bg-tenmile-pk"
+            src="https://commons.wikimedia.org/wiki/Special:FilePath/Atlantic_Peak_Colorado.jpg?width=800"
+            alt="Atlantic Peak, Tenmile Range"
+            onerror="this.src='';this.className='peak-img bg-tenmile-pk'">
+          <div class="peak-img-overlay">
+            <span class="peak-elev-badge">13,841 ft</span>
+            <span class="peak-rank-badge">Tenmile Range</span>
+          </div>
+        </div>
+        <div class="peak-card-body">
+          <h3>Atlantic Peak</h3>
+          <span class="peak-range-tag">Tenmile Range</span>
+          <p>Atlantic and Pacific peaks stand on opposite sides of the Continental Divide like a pair of geographical bookends — water from their summits flows to opposite oceans. Climbing both on the same day is a favorite local challenge, and the traverse between them crosses one of the highest ridgelines accessible to non-technical hikers in the county.</p>
+          <div class="fun-fact">Every drop of water that falls on the east face of Atlantic Peak joins the Arkansas River, then the Mississippi, and eventually reaches the Gulf of Mexico — a journey of nearly 2,500 miles from this mountaintop.</div>
+          <div class="peak-facts">
+            <span class="peak-fact-tag">Class 2</span>
+            <span class="peak-fact-tag">Atlantic–Pacific traverse</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="peak-card">
+        <div class="peak-img-wrap">
+          <img class="peak-img bg-tenmile-pk"
+            src="https://commons.wikimedia.org/wiki/Special:FilePath/Wheeler_Mountain_Colorado.jpg?width=800"
+            alt="Wheeler Mountain, Tenmile Range"
+            onerror="this.src='';this.className='peak-img bg-tenmile-pk'">
+          <div class="peak-img-overlay">
+            <span class="peak-elev-badge">13,690 ft</span>
+            <span class="peak-rank-badge">Tenmile Range</span>
+          </div>
+        </div>
+        <div class="peak-card-body">
+          <h3>Wheeler Mountain</h3>
+          <span class="peak-range-tag">Tenmile Range</span>
+          <p>Named for Lt. George Wheeler, who led the U.S. Army's topographic surveys of the Colorado Rockies in the 1870s — the first systematic mapping of these peaks. Wheeler Mountain sits in the southern Tenmile Range and offers one of the best panoramas of the entire county for hikers willing to earn the view.</p>
+          <div class="fun-fact">Wheeler's survey teams used heliotropes — mirrors that reflected sunlight — to communicate between mountaintops. They were essentially sending light-signal messages from peak to peak across Summit County in 1873, a century before cell phones.</div>
+          <div class="peak-facts">
+            <span class="peak-fact-tag">Class 2</span>
+            <span class="peak-fact-tag">Great 360° views</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="peak-card">
+        <div class="peak-img-wrap">
+          <img class="peak-img bg-tenmile-pk"
+            src="https://commons.wikimedia.org/wiki/Special:FilePath/Father_Dyer_Peak_Colorado.jpg?width=800"
+            alt="Father Dyer Peak"
+            onerror="this.src='';this.className='peak-img bg-tenmile-pk'">
+          <div class="peak-img-overlay">
+            <span class="peak-elev-badge">13,615 ft</span>
+            <span class="peak-rank-badge">Tenmile Range</span>
+          </div>
+        </div>
+        <div class="peak-card-body">
+          <h3>Father Dyer Peak</h3>
+          <span class="peak-range-tag">Tenmile Range</span>
+          <p>Named for John Lewis Dyer — "Father Dyer" — a Methodist minister who strapped on wooden skis (called snowshoes at the time) every winter in the 1860s to cross these passes, deliver mail to isolated mining camps, and preach to anyone who would listen. He's arguably Colorado's first backcountry skier. A historic church in Breckenridge also bears his name.</p>
+          <div class="fun-fact">Father Dyer wrote a memoir about his adventures called <em>The Snow-Shoe Itinerant</em> (1890), describing crossing these very passes in blizzard conditions on handmade wooden planks, carrying a mail pouch and a Bible. He lived to age 88.</div>
+          <div class="peak-facts">
+            <span class="peak-fact-tag">Class 2</span>
+            <span class="peak-fact-tag">Colorado legend namesake</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="peak-card">
+        <div class="peak-img-wrap">
+          <img class="peak-img bg-gore-pk"
+            src="https://commons.wikimedia.org/wiki/Special:FilePath/Buffalo_Mountain,_Gore_Range,_Colorado.jpg?width=800"
+            alt="Buffalo Mountain in the Gore Range above Silverthorne"
+            onerror="this.src='';this.className='peak-img bg-gore-pk'">
+          <div class="peak-img-overlay">
+            <span class="peak-elev-badge">12,777 ft</span>
+            <span class="peak-rank-badge">Gore Range</span>
+          </div>
+        </div>
+        <div class="peak-card-body">
+          <h3>Buffalo Mountain</h3>
+          <span class="peak-range-tag">Gore Range · Eagles Nest Wilderness</span>
+          <p>If you've been to Silverthorne or driven I-70 through Summit County, you've seen Buffalo Mountain — the hulking, rounded peak that dominates the view to the west. It's the most-climbed peak in the Gore Range precisely because it has an actual maintained trail, a rarity in these wilder mountains. The summit view of Dillon Reservoir is unforgettable.</p>
+          <div class="fun-fact">Dillon Reservoir, visible from Buffalo's summit, was created in 1963 by flooding the original town of Dillon. The old town — complete with its buildings and roads — is still down there under the water. On low-water years, the old road surfaces have been spotted just below the surface.</div>
+          <div class="peak-facts">
+            <span class="peak-fact-tag">Class 2</span>
+            <span class="peak-fact-tag">Silverthorne trailhead</span>
+            <span class="peak-fact-tag">~5.4 mi RT</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="peak-card">
+        <div class="peak-img-wrap">
+          <img class="peak-img bg-gore-pk"
+            src="https://commons.wikimedia.org/wiki/Special:FilePath/Eagles_Nest_Gore_Range_Colorado.jpg?width=800"
+            alt="Eagles Nest, Gore Range"
+            onerror="this.src='';this.className='peak-img bg-gore-pk'">
+          <div class="peak-img-overlay">
+            <span class="peak-elev-badge">13,397 ft</span>
+            <span class="peak-rank-badge">Gore Range</span>
+          </div>
+        </div>
+        <div class="peak-card-body">
+          <h3>Eagles Nest</h3>
+          <span class="peak-range-tag">Gore Range · Eagles Nest Wilderness</span>
+          <p>The peak that gives the Eagles Nest Wilderness its name — and it's every bit as fierce as you'd expect. This is not a casual hike. Eagles Nest requires genuine route-finding through unmarked terrain, scrambling on loose quartzite, and comfort with exposed ridges. Climbers who reach the top have earned a very rare view. Most visitors are content to admire it from the reservoir shore.</p>
+          <div class="fun-fact">The Eagles Nest Wilderness covers 133,000 acres and was designated in 1976. Despite bordering some of Colorado's most visited ski towns, much of its interior has never had a human trail. It remains genuinely wild in a way that's almost impossible to find this close to a major resort corridor.</div>
+          <div class="peak-facts">
+            <span class="peak-fact-tag">Class 3–4</span>
+            <span class="peak-fact-tag">Experienced hikers only</span>
+            <span class="peak-fact-tag">No maintained trail</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="peak-card">
+        <div class="peak-img-wrap">
+          <img class="peak-img bg-gore-pk"
+            src="https://commons.wikimedia.org/wiki/Special:FilePath/Red_Peak_Gore_Range_Colorado.jpg?width=800"
+            alt="Red Peak, Gore Range"
+            onerror="this.src='';this.className='peak-img bg-gore-pk'" style="background:linear-gradient(155deg,#2a0d0d 0%,#4a1a1a 60%,#7a3030 100%)">
+          <div class="peak-img-overlay">
+            <span class="peak-elev-badge">13,189 ft</span>
+            <span class="peak-rank-badge">Gore Range</span>
+          </div>
+        </div>
+        <div class="peak-card-body">
+          <h3>Red Peak</h3>
+          <span class="peak-range-tag">Gore Range · Eagles Nest Wilderness</span>
+          <p>Red Peak earns its name every sunset — the ancient iron-oxide-stained quartzite on its upper slopes glows a deep rust-red in evening light, making it one of the most visually distinctive peaks in the range. Like most Gore Range summits, getting there requires real backcountry experience: no trail, loose rock, and serious exposure.</p>
+          <div class="fun-fact">The reddish quartzite of the Gore Range is over 1.7 billion years old — nearly half the age of Earth itself. You're literally touching Precambrian seafloor sediment that was compressed, metamorphosed, and uplifted over inconceivable spans of time to become this mountain.</div>
+          <div class="peak-facts">
+            <span class="peak-fact-tag">Class 3</span>
+            <span class="peak-fact-tag">Off-trail</span>
+            <span class="peak-fact-tag">Stunning at sunset</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="peak-card">
+        <div class="peak-img-wrap">
+          <img class="peak-img"
+            src="https://commons.wikimedia.org/wiki/Special:FilePath/Ptarmigan_Peak_Colorado.jpg?width=800"
+            alt="Ptarmigan Peak"
+            onerror="this.src='';this.className='peak-img';this.style.background='linear-gradient(155deg,#0d1f0d 0%,#1a3a20 60%,#2a5a30 100%)'">
+          <div class="peak-img-overlay">
+            <span class="peak-elev-badge">12,498 ft</span>
+            <span class="peak-rank-badge">Wilderness Area</span>
+          </div>
+        </div>
+        <div class="peak-card-body">
+          <h3>Ptarmigan Peak</h3>
+          <span class="peak-range-tag">Ptarmigan Peak Wilderness · North of Silverthorne</span>
+          <p>Ptarmigan Peak is one of Summit County's best-kept secrets for visitors who want above-treeline hiking without the crowds of Quandary or the commitment of the Gore Range. The trail to the summit offers sweeping views of Dillon Reservoir, the Gore Range, and the Tenmile Ridge. It's achievable for families with older kids on a good weather day.</p>
+          <div class="fun-fact">The white-tailed ptarmigan — the bird this peak is named for — is the only bird in North America that stays above treeline year-round. It turns completely white in winter for camouflage in the snow, then molts to mottled brown in summer. If you see what looks like a fat white chicken on the tundra, that's a ptarmigan.</div>
+          <div class="peak-facts">
+            <span class="peak-fact-tag">Class 2</span>
+            <span class="peak-fact-tag">Family-friendly</span>
+            <span class="peak-fact-tag">Reservoir views</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="peak-card">
+        <div class="peak-img-wrap">
+          <img class="peak-img bg-tenmile-pk"
+            src="https://commons.wikimedia.org/wiki/Special:FilePath/Tenmile_Peak_Frisco_Colorado.jpg?width=800"
+            alt="Tenmile Peak above Frisco"
+            onerror="this.src='';this.className='peak-img bg-tenmile-pk'">
+          <div class="peak-img-overlay">
+            <span class="peak-elev-badge">12,933 ft</span>
+            <span class="peak-rank-badge">Tenmile Range</span>
+          </div>
+        </div>
+        <div class="peak-card-body">
+          <h3>Tenmile Peak</h3>
+          <span class="peak-range-tag">Tenmile Range · Above Frisco</span>
+          <p>Every visitor driving I-70 into Summit County from the east sees Tenmile Peak — it's the pyramid-shaped mountain that announces your arrival as you descend toward Frisco. The slopes below it hide the ruins of 1880s silver-mining operations, and in summer the ridge above town becomes a popular half-day hike with outstanding lake views.</p>
+          <div class="fun-fact">In the 1880s, the town of Frisco was a rough mining supply camp sitting in Tenmile Peak's shadow. The silver played out, the miners left, and the town nearly disappeared entirely — until ski tourism in the 1960s and '70s transformed it into the charming mountain town you see today.</div>
+          <div class="peak-facts">
+            <span class="peak-fact-tag">Class 2</span>
+            <span class="peak-fact-tag">Frisco backdrop</span>
+            <span class="peak-fact-tag">Mining history</span>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ SKI MOUNTAINS ══════════ -->
+<section class="section ski-section">
+  <div class="section-inner">
+    <p class="section-label">Ski Resorts</p>
+    <h2 class="section-title">The Mountains You Can Ride</h2>
+    <p class="section-intro">
+      Summit County packs four major ski resorts into one county — more than most states have. Whether you want groomed cruisers, deep powder, or skiing into June, it's all here.
+    </p>
+
+    <div class="ski-grid">
+
+      <article class="ski-card">
+        <img class="ski-img bg-breck"
+          src="https://commons.wikimedia.org/wiki/Special:FilePath/Breckenridge_ski_resort.jpg?width=900"
+          alt="Breckenridge Ski Resort"
+          onerror="this.src='';this.className='ski-img bg-breck'">
+        <div class="ski-body">
+          <h3>Breckenridge Ski Resort</h3>
+          <span class="ski-elev">Summit: 12,998 ft · Top Lift: 12,840 ft</span>
+          <p>Five interconnected peaks above a genuine historic mining town — Breckenridge is one of the most complete ski destinations in North America. The old Victorian Main Street is walkable from the lifts, the terrain spans every ability level, and the Imperial Express chair gets you to the highest lift-served skiing in the United States.</p>
+          <div class="fun-fact-dark">Breckenridge was originally spelled "Brackenridge" after Vice President John C. Breckinridge. Legend says locals changed the spelling during the Civil War to spite him after he joined the Confederacy. The town has been misspelling his name ever since — and is proud of it.</div>
+          <div class="ski-stats">
+            <div class="ski-stat"><span class="s-num">187</span><span class="s-label">Trails</span></div>
+            <div class="ski-stat"><span class="s-num">2,908</span><span class="s-label">Acres</span></div>
+            <div class="ski-stat"><span class="s-num">3,398</span><span class="s-label">Vert (ft)</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="ski-card">
+        <img class="ski-img bg-breck"
+          src="https://commons.wikimedia.org/wiki/Special:FilePath/Tenmile_Ridge_from_Schoolmarm_Trail,_Keystone_Resort.jpg?width=900"
+          alt="Tenmile Ridge from Schoolmarm Trail, Keystone Resort"
+          onerror="this.src='';this.className='ski-img bg-breck'">
+        <div class="ski-body">
+          <h3>Keystone Resort</h3>
+          <span class="ski-elev">Summit: 12,408 ft · Top Lift: 11,980 ft</span>
+          <p>Keystone is the family-friendly anchor of Summit County skiing — it offers more night skiing than any other resort in Colorado, runs until 8 p.m. on most nights, and has a dedicated learning terrain designed to actually teach beginners instead of terrifying them. The resort spans three mountains connected by lifts for variety without extra driving.</p>
+          <div class="fun-fact-dark">Each winter, Keystone builds one of the world's largest snow forts in its River Run village — open for kids and adults to explore. They also host one of Colorado's biggest snow sculpture competitions. The resort leans hard into making skiing feel like a snow-day celebration.</div>
+          <div class="ski-stats">
+            <div class="ski-stat"><span class="s-num">135</span><span class="s-label">Trails</span></div>
+            <div class="ski-stat"><span class="s-num">3,148</span><span class="s-label">Acres</span></div>
+            <div class="ski-stat"><span class="s-num">2,900</span><span class="s-label">Vert (ft)</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="ski-card">
+        <img class="ski-img bg-breck"
+          src="https://commons.wikimedia.org/wiki/Special:FilePath/Copper_Mountain_Resort_Colorado.jpg?width=900"
+          alt="Copper Mountain Resort"
+          onerror="this.src='';this.className='ski-img bg-breck'">
+        <div class="ski-body">
+          <h3>Copper Mountain Resort</h3>
+          <span class="ski-elev">Summit: 12,313 ft · Top Lift: 12,313 ft</span>
+          <p>Copper Mountain has a secret: its terrain difficulty is naturally sorted by the mountain's own geography. Beginners end up on the gentle eastern slopes, intermediates find themselves in the center, and experts gravitate west — not because signs told them to, but because that's just where the runs go. It makes for an unusually uncrowded experience across all ability levels.</p>
+          <div class="fun-fact-dark">Copper Mountain sits directly on the Continental Divide. The resort's highest terrain is so close to the Divide that on a windy day, snow blown off the summit can end up in two different ocean watersheds. The mountain itself is bisected by one of North America's great geographic boundaries.</div>
+          <div class="ski-stats">
+            <div class="ski-stat"><span class="s-num">154</span><span class="s-label">Trails</span></div>
+            <div class="ski-stat"><span class="s-num">2,465</span><span class="s-label">Acres</span></div>
+            <div class="ski-stat"><span class="s-num">2,601</span><span class="s-label">Vert (ft)</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="ski-card">
+        <img class="ski-img bg-abasin"
+          src="https://commons.wikimedia.org/wiki/Special:FilePath/Southwest_Lenawee_on_the_way_to_Grizzly_Peak.jpg?width=900"
+          alt="Arapahoe Basin area — Lenawee Mountain toward Grizzly Peak"
+          onerror="this.src='';this.className='ski-img bg-abasin'">
+        <div class="ski-body">
+          <h3>Arapahoe Basin Ski Area</h3>
+          <span class="ski-elev">Summit: 13,050 ft · Top Lift: 13,050 ft</span>
+          <p>A-Basin is the anti-resort resort — no slopeside lodging, no fancy villages, no ski-in ski-out condos. Just a mountain perched on the Continental Divide that stays open until June or July most years, drawing skiers who actually want to ski. The legendary "Beach" — a gravel parking lot that turns into a massive spring tailgate party — is a Colorado institution that has to be experienced to be believed.</p>
+          <div class="fun-fact-dark">On Memorial Day weekend, thousands of Coloradans make the pilgrimage to A-Basin to ski in shorts and T-shirts while grilling in the parking lot — the "Beach Party" has been a Colorado tradition for decades. People ski corn snow in the morning and barbecue in the afternoon. It's delightfully absurd.</div>
+          <div class="ski-stats">
+            <div class="ski-stat"><span class="s-num">147</span><span class="s-label">Trails</span></div>
+            <div class="ski-stat"><span class="s-num">1,428</span><span class="s-label">Acres</span></div>
+            <div class="ski-stat"><span class="s-num">2,530</span><span class="s-label">Vert (ft)</span></div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ GEOLOGY ══════════ -->
+<section class="geo-band">
+  <div class="section-inner">
+    <p class="section-label">Geology &amp; Stories</p>
+    <h2 class="section-title">Why These Mountains Look the Way They Do</h2>
+    <div class="geo-grid">
+
+      <div class="geo-item">
+        <h4>Ancient Roots</h4>
+        <p>The rocks under your feet in Summit County are 1.7 billion years old — roughly 40% of Earth's entire age. They started as sediment on a long-gone seafloor, were buried, cooked by heat and pressure into granite and quartzite, then slowly pushed up by colliding tectonic plates over tens of millions of years. The mountains are young; the rocks are ancient.</p>
+      </div>
+
+      <div class="geo-item">
+        <h4>Ice Age Sculpting</h4>
+        <p>The U-shaped valleys, bowl-shaped cirques, and sharp ridgelines you see throughout Summit County were carved by glaciers during the last Ice Age (ending ~12,000 years ago). Blue River valley, McCullough Gulch, and the basin below Quandary Peak were all shaped by rivers of ice thousands of feet thick. The lakes along many trails are "tarns" — pools left in glacially-carved bowls.</p>
+      </div>
+
+      <div class="geo-item">
+        <h4>The Gore Range Difference</h4>
+        <p>Why is the Gore Range so much more rugged and jagged than the Tenmile? Different rock. The Gore Range is dominated by ancient quartzite — an extremely hard metamorphic rock that fractures into sharp, angular blocks rather than smooth slopes. It creates spectacular towers and cliffs, but also extremely loose, dangerous terrain that has kept trails out of the range's interior for good reason.</p>
+      </div>
+
+      <div class="geo-item">
+        <h4>The Continental Divide</h4>
+        <p>The Tenmile and Mosquito ranges straddle North America's backbone — the Continental Divide. Every rainstorm that falls on Summit County splits: water draining west joins the Colorado River and reaches the Pacific Ocean; water draining east joins the Arkansas River, then the Mississippi, and reaches the Gulf of Mexico. You can straddle this divide on the summit of Fletcher Mountain.</p>
+      </div>
+
+      <div class="geo-item">
+        <h4>Life Above Treeline</h4>
+        <p>Trees give up above about 11,500 feet — too cold, too windy, too little soil. Everything above that line in Summit County is alpine tundra: tiny wildflowers, cushion plants, and grasses adapted to a 60-day growing season. It looks barren, but it's actually an incredibly fragile ecosystem. One footstep off a trail can take decades to heal — which is why "stay on trail" matters so much above treeline.</p>
+      </div>
+
+      <div class="geo-item">
+        <h4>Silver, Gold &amp; Ghost Towns</h4>
+        <p>The same geology that built these mountains concentrated veins of gold and silver that triggered Colorado's 1860s mining boom. Breckenridge was founded in 1859; within years thousands of prospectors were working claims across every gulch in Summit County. When the minerals played out, most camps became ghost towns. Today the ruins of mines and mills are scattered across the high valleys — history hiding in plain sight.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ VISITOR TIPS ══════════ -->
+<section class="section" style="background:white;">
+  <div class="section-inner">
+    <p class="section-label">Visitor Tips</p>
+    <h2 class="section-title">Before You Head Up</h2>
+    <p class="section-intro">A few things every Summit County visitor should know before hitting the mountains.</p>
+    <div class="geo-grid" style="margin-top:0;">
+      <div class="geo-item" style="border-top-color:#c9973a;">
+        <h4 style="color:#0f2240;">Acclimatize First</h4>
+        <p style="color:#3e4e60;">Summit County sits above 9,000 feet. If you're coming from sea level, give your body 24–48 hours to adjust before attempting any strenuous hike. Altitude sickness (headache, nausea, fatigue) is real and affects about 25% of visitors. Drink water, go easy the first day, and skip the alcohol on arrival night.</p>
+      </div>
+      <div class="geo-item" style="border-top-color:#c9973a;">
+        <h4 style="color:#0f2240;">Start Before 7 a.m.</h4>
+        <p style="color:#3e4e60;">Colorado's summer thunderstorms are legendary — and dangerous above treeline. Storms typically build from noon onward. For any peak hike, aim to be at the summit before noon and back below treeline by 1 p.m. If you see dark clouds building to the west, turn around immediately. Lightning kills people on Quandary Peak every few years.</p>
+      </div>
+      <div class="geo-item" style="border-top-color:#c9973a;">
+        <h4 style="color:#0f2240;">Sun Is Brutal Up Here</h4>
+        <p style="color:#3e4e60;">At 13,000 feet the atmosphere is much thinner, and UV radiation is significantly more intense than at sea level. Wear SPF 50+, a hat, and sunglasses — even on overcast days. Snowfields reflect UV powerfully, and you can get a serious sunburn in under an hour above treeline without protection.</p>
+      </div>
+      <div class="geo-item" style="border-top-color:#c9973a;">
+        <h4 style="color:#0f2240;">Leave No Trace</h4>
+        <p style="color:#3e4e60;">The alpine tundra above treeline is extraordinarily fragile. Stay on established trails, never cut switchbacks, and pack out everything you bring in. Dog waste bags count — leave them to carry out, not on the trail. Wildflowers that look tough enough to step on can take 50+ years to grow back after being trampled.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer>
+  <p>Summit County, Colorado · Elevation 9,000–14,265 ft · Continental Divide Country</p>
+  <p style="margin-top:.5rem;">
+    Images from <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a> (CC licenses).
+    Elevation data from USGS. Content for informational and tourism purposes.
+  </p>
+</footer>
+
+</body>
+</html>
